@@ -1,0 +1,25 @@
+{
+  "name": "@eyeoverthink/fraymus-100-components",
+  "version": "1.0.0",
+  "description": "FRAYMUS & FRAYNIX 100 Entity-Components, 100 Tech Problems, and Universal Combinator Engine",
+  "type": "module",
+  "main": "FRAYMUS_SIMULATOR_ENGINE.mjs",
+  "scripts": {
+    "start": "node FRAYMUS_SIMULATOR_ENGINE.mjs",
+    "test": "node test.mjs",
+    "sim": "node FRAYMUS_SIMULATOR_ENGINE.mjs"
+  },
+  "keywords": [
+    "fraymus",
+    "fraynix",
+    "ecs",
+    "entity-component-system",
+    "mcp",
+    "sva-gate",
+    "agentic-ai",
+    "zero-llm",
+    "ios-edge"
+  ],
+  "author": "Vaughn Scott (@eyeoverthink)",
+  "license": "Apache-2.0"
+}
