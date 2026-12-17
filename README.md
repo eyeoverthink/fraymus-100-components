@@ -1,9 +1,9 @@
-# FRAYMUS & FRAYNIX: 100 Entity-Components, 100 Tech Problems & Universal Combinator Engine
+# FRAYMUS & FRAYNIX: 100 Component Catalog Records, 98 Tech Problems & Universal Combinator Engine
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![MCP Server: SVA Gate v2.2.4](https://img.shields.io/badge/MCP-SVA--Gate%20v2.2.4%20(Grade%20A)-10b981.svg)](https://mcprush.com/vaughn-scott/sva-gate-mcp)
 [![Tools: 59 MCP Tools](https://img.shields.io/badge/Tools-59%20MCP%20Tools-7c3aed.svg)](#the-59-tool-mcp-inventory)
-[![Components: 100 ECS Records](https://img.shields.io/badge/Components-100%20Entity--Components-6366f1.svg)](#master-index-of-100-entity-components)
+[![Catalog: 100 Component Records](https://img.shields.io/badge/Catalog-100%20Component%20Records-6366f1.svg)](#master-index-of-100-catalog-components)
 [![Tests: 100% Green](https://img.shields.io/badge/Tests-6%2F6%20Green-brightgreen.svg)](#quickstart--verification)
 
 > *"We are designing electric, programmed components that can be adapted instantly and are infinitely scalable. Re-envisioning construction: adding language models, safety, connectivity, tracking, and truth. We create full digital companies: IP firms, science departments, and research labs that can accomplish anything."*  
@@ -13,13 +13,34 @@
 
 ## Overview
 
-**`fraymus-100-components`** is the master architectural repository and executable simulator for the **100 FRAYMUS/FRAYNIX Entity-Components**. It bridges:
+**`fraymus-100-components`** is the master architectural catalog and executable simulator for the **100 FRAYMUS/FRAYNIX component catalog records** (design records, not 100 implemented ECS components; see [Status & Corrections](#status--corrections-blueprint-tracker-3-dec-17-2026)). It bridges:
 
 1. **`@eyeoverthink/sva-gate`**: The zero-dependency cryptographic verification SDK and 6-tool MCP server (MCPRush Grade A, 100 Trust Score).
-2. **`fraymus-logic-agent`**: The 36-tool TDQS MCP server running team slots, prompt doctors, and reverse engineering.
+2. **`fraymus-logic-agent`**: The 36-tool TDQS MCP server (FRAYMUS v10.1.1) running team slots, prompt doctors, and reverse engineering.
 3. **`fraymus-comms-protocol`**: The v13 protocol giving agents cryptographic phone numbers, Ed25519 hash-chained outbox ledgers, and skills-by-vote governance.
 4. **`Fraynix-Studio` & `FraynixGPT v2`**: The pure Java Entity-Component-System (ECS), JBox2D physics engine, and decoder-only transformer.
-5. **iOS Native Edge Architecture**: Apple Secure Enclave hardware key isolation, CoreML ANE quantization, and Whisper acoustic shields.
+5. **iOS Native Edge Architecture (planned; no first-party Swift code exists yet)**: Apple Secure Enclave hardware key isolation (P-256 / ES256 only, no Ed25519), CoreML ANE quantization, and Whisper acoustic shields.
+
+---
+
+## Status & Corrections (Blueprint Tracker #3, Dec 17, 2026)
+
+This repo is a **design catalog plus a simulator**, not the runtime itself. Three different things get called "components" across the FRAYMUS docs, and they are not the same:
+
+| Layer | What it is | Count | Where it lives |
+|---|---|---|---|
+| **Live MCP tool capabilities** | Registered tools you can call today | **59 tools across 6 servers** (6 + 36 + 4 + 4 + 4 + 5) | `@eyeoverthink/sva-gate` (6) and `fraymus-logic-agent` (`sva-mcp.mjs` 36, `fray-band` 4, `fray-scrape` 4, `fray-tape` 4, `fray-ascii` 5) |
+| **Implemented ECS / runtime components** | Real component code that exists in a repo | **13** (C005, C017, C018, C031, C032, C033, C036, C041, C042, C043, C044, C049, C059) | `fraymus-comms-protocol` (v13), `fraymus-logic-agent`, `Fraynix-Studio` (Java ECS + JBox2D) |
+| **Catalog records (this repo)** | Data records with id, domain, traits, cost and latency | **100** (C001–C100) | `FRAYMUS_SIMULATOR_ENGINE.mjs` |
+
+- Most catalog records map to a live **capability** (an MCP tool) rather than a component class: for example C011 `PiiRedactionMask` is the `sva_seal_text` tool, and no `PiiRedactionMaskComponent` class exists anywhere.
+- `Fraynix-Studio/src/main/java/components/` holds **33 game classes** (Goomba AI, Pipe, Gizmo, Spritesheet, …), not the 100 catalog components.
+- Catalog records have **no lifecycle hooks yet**.
+- Simulator receipts are **SHA-256 digests, not Ed25519 signatures**. `signerPublicKey` in a simulator receipt is a SHA-256 of the session seed, not a real public key. Real Ed25519 `SVA-ER/1` receipts come from `@eyeoverthink/sva-gate`.
+- **Apple Secure Enclave is P-256 only.** It can hold ECDSA P-256 (ES256) keys, not Ed25519, so nothing Secure Enclave-backed can be the Ed25519 identity. **No first-party Swift / iOS code exists yet**; every iOS record (C081–C090) and `SVA-Phone-Node` is a design target.
+- **98 technical problems, not 100.** IDs run P001–P100, but **P017 and P058 are unassigned**.
+- The FRAYMUS MCP server (`fraymus-logic-agent`, `sva-mcp.mjs`) reports **v10.1.1**.
+- Fixed since the blueprint was written: `sva_epistemic_judge` null-db crash (fraymus-logic-agent PR #9, `fd9ee6e`) and `sva_seal_stream` misses, now on sva-gate's sealer (PR #10, `40bfe4b`).
 
 ---
 
@@ -32,7 +53,7 @@ Run the test suite and launch the multi-enterprise simulation engine:
 git clone https://github.com/eyeoverthink/fraymus-100-components.git
 cd fraymus-100-components
 
-# Run the 100-component integrity verification suite (6/6 passing)
+# Run the 100-record catalog integrity suite (6/6 passing)
 npm test
 
 # Run the live 5 Digital Company & Combinator Tournament simulation
@@ -41,13 +62,13 @@ npm start
 
 ---
 
-## Master Index of 100 Entity-Components
+## Master Index of 100 Catalog Components
 
-Every component is an immutable data record with schema, lifecycle hooks, and deterministic tool bindings.
+Every entry is a catalog data record (id, domain, traits, cost, latency) in `FRAYMUS_SIMULATOR_ENGINE.mjs`. Lifecycle hooks are not implemented yet. The binding column names the MCP capability or technology a record maps to; it does not mean a component class exists.
 
 | ID | Name | Domain | Core Traits | MCP / Tool Binding |
 |---|---|---|---|---|
-| **C001** | `Ed25519Identity` | Crypto | truth, tracking, connectivity | `sva_mint_receipt` / Secure Enclave |
+| **C001** | `Ed25519Identity` | Crypto | truth, tracking, connectivity | `sva_mint_receipt` (software Ed25519; not Secure Enclave, which is P-256 only) |
 | **C002** | `MerkleTree` | Crypto | truth, tracking | RFC 6962 Log Inclusion Proofs |
 | **C003** | `ReceiptProof` | Crypto | truth, tracking | `sva_verify_receipt` / `SVA-ER/1` |
 | **C004** | `OpegGate` | Crypto | truth, safety | `sva_check_opeg` (S0–S4 Gate) |
@@ -55,7 +76,7 @@ Every component is an immutable data record with schema, lifecycle hooks, and de
 | **C006** | `KeyDerivation` | Crypto | truth, safety | HKDF-SHA256 & AES-256-GCM AAD |
 | **C007** | `AttestationTicket` | Crypto | safety, connectivity | Single-use SSE Event Bus Tickets |
 | **C008** | `SignerQuorum` | Crypto | truth, governance | Multi-Agent Threshold Signatures |
-| **C009** | `HardwareEnclaveLock` | Crypto | truth, safety, mobile | Apple Secure Enclave / TPM |
+| **C009** | `HardwareEnclaveLock` | Crypto | truth, safety, mobile | Planned: Apple Secure Enclave (P-256 only) / TPM; no code yet |
 | **C010** | `AuditTrailEmitter` | Crypto | tracking, truth | Append-Only Cryptographic Log |
 | **C011** | `PiiRedactionMask` | Security | safety, privacy | `sva_seal_text` (Typed Placeholders) |
 | **C012** | `StreamSealGuard` | Security | safety, privacy, connectivity | `sva_seal_stream` (Chunk Sealer) |
@@ -127,7 +148,7 @@ Every component is an immutable data record with schema, lifecycle hooks, and de
 | **C078** | `FirmwareUnpacker` | REA | reverse_engineering, execution | SquashFS & DeviceTree Unpacker |
 | **C079** | `VulnerabilityPattern`| REA | reverse_engineering, safety | AST Security Defect Pattern Matcher |
 | **C080** | `DeduplicatedEvidenceBank`| REA | reverse_engineering, truth | Merkle-Indexed Decompiled Cache |
-| **C081** | `SecureEnclaveCrypto` | iOS | mobile, truth, safety | Swift CryptoKit Enclave Signer |
+| **C081** | `SecureEnclaveCrypto` | iOS | mobile, truth, safety | Planned: Swift CryptoKit Secure Enclave P-256 (ES256) signer; no Swift code yet |
 | **C082** | `MetalShaderPipeline`| iOS | mobile, efficiency, execution | MSL GPU Compute Pipeline |
 | **C083** | `CoreMlInferenceSlot` | iOS | mobile, reasoning, efficiency | Apple Neural Engine (ANE) Runner |
 | **C084** | `AppIntentsSiriBridge`| iOS | mobile, connectivity | Siri & Action Button App Intents |
@@ -165,7 +186,7 @@ By combining subsets of the 100 components, we instantiate complete autonomous d
 - **Departments**: Static Binary Analysis, Decompilation & AST, Exploit Defense & Gate.
 
 ### 3. Edge Enclave Mobile Intelligence Group (`FIRMX-03`)
-- **Mission**: On-device iOS sovereign agent network running hardware-isolated Secure Enclave keys, CoreML inference, and zero-leak dictation.
+- **Mission**: On-device iOS sovereign agent network running hardware-isolated Secure Enclave keys (P-256 / ES256), CoreML inference, and zero-leak dictation. *Design target: no first-party Swift code exists yet.*
 - **Roster**: `C001, C009, C011, C012, C014, C081, C083, C084, C088, C090`
 - **Departments**: Secure Enclave Crypto, Acoustic Shield & STT, Edge Mesh & Intents.
 
@@ -183,9 +204,9 @@ By combining subsets of the 100 components, we instantiate complete autonomous d
 
 ## The 59-Tool MCP Inventory
 
-The ecosystem unifies 59 specialized MCP tools across 6 servers:
+The ecosystem unifies 59 specialized MCP tools across 6 servers. These are live **capabilities** (registered tools), separate from the 100 catalog records above:
 - **`@eyeoverthink/sva-gate`** (6 tools): `sva_seal_text`, `sva_mint_receipt`, `sva_verify_receipt`, `sva_check_opeg`, `sva_judge_audit`, `sva_crystallize_skill`.
-- **`sva-mcp.mjs`** (36 tools): Streaming seals, stego scans, voice shields, L0 exploit filters, team agents, cron routines, OTIO exports, and REA engines.
+- **`sva-mcp.mjs`** (36 tools, FRAYMUS v10.1.1): Streaming seals, stego scans, voice shields, L0 exploit filters, team agents, cron routines, OTIO exports, and REA engines.
 - **`fray-band-mcp.mjs`** (4 tools): Collaborative agent jam orchestrator and stem generator.
 - **`fray-scrape-mcp.mjs`** (4 tools): Scraping buffers, vectorization, and layout grids.
 - **`fray-tape-mcp.mjs`** (4 tools): Device capture, circular loop buffers, and mid/side stereo matrix splitting.
@@ -195,7 +216,7 @@ The ecosystem unifies 59 specialized MCP tools across 6 servers:
 
 ## Detailed Specification & Architecture
 
-See [`FRAYMUS_100_COMPONENTS_AND_PROBLEMS_COMPETITION.md`](FRAYMUS_100_COMPONENTS_AND_PROBLEMS_COMPETITION.md) for the exhaustive breakdown of all **100 Real-World Technical Problems** and the full **Combinator Tournament Scorecards**.
+See [`FRAYMUS_100_COMPONENTS_AND_PROBLEMS_COMPETITION.md`](FRAYMUS_100_COMPONENTS_AND_PROBLEMS_COMPETITION.md) for the exhaustive breakdown of all **98 Real-World Technical Problems** (P001–P100; P017 and P058 are unassigned) and the full **Combinator Tournament Scorecards**.
 
 ---
 
