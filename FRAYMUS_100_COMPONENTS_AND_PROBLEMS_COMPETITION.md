@@ -1,14 +1,23 @@
-# FRAYMUS & FRAYNIX ECOSYSTEM: 100 ENTITY-COMPONENTS, 100 TECH PROBLEMS & TOOL COMBINATOR TOURNAMENT
+# FRAYMUS & FRAYNIX ECOSYSTEM: 100 COMPONENT CATALOG RECORDS, 98 TECH PROBLEMS & TOOL COMBINATOR TOURNAMENT
 
 **Architectural Synthesis & Engineering Blueprint**  
 **Author / Inventor:** Vaughn Scott (`@eyeoverthink`)  
-**Ecosystem Roots:** `@eyeoverthink/sva-gate`, `fraymus-logic-agent` (36 TDQS MCP Tools), `fraymus-comms-protocol` (v13 Phone Numbers), `Fraynix-Studio` (Java ECS + JBox2D), `FraynixGPT v2`, and iOS Native Edge Architectures.
+**Ecosystem Roots:** `@eyeoverthink/sva-gate`, `fraymus-logic-agent` (36 TDQS MCP Tools), `fraymus-comms-protocol` (v13 Phone Numbers), `Fraynix-Studio` (Java ECS + JBox2D), `FraynixGPT v2`, and iOS Native Edge Architectures (planned; no first-party Swift code exists yet).
+
+---
+
+**Errata (Blueprint Tracker #3, Dec 17, 2026):** This document is a design blueprint. Corrections applied below:
+1. **Secure Enclave is P-256 only.** Apple's Secure Enclave holds ECDSA P-256 (ES256) keys, never Ed25519. No first-party Swift / iOS code exists yet, so all iOS items (C081–C090, `SVA-Phone-Node`) are design targets.
+2. **98 problems, not 100.** Problem IDs run P001–P100, but P017 and P058 are unassigned.
+3. **Server version is v10.1.1**, which is what the live `sva-mcp.mjs` server reports (not v10.1.0).
+4. **Capability vs component.** The 59 tools across 6 servers (6 + 36 + 4 + 4 + 4 + 5) are live MCP **capabilities**. Only **13** implemented ECS/runtime components exist (C005, C017, C018, C031, C032, C033, C036, C041, C042, C043, C044, C049, C059). The 100 entries in Part 2 are **catalog data records** (C001–C100, traits and costs, no lifecycle hooks yet) in `FRAYMUS_SIMULATOR_ENGINE.mjs`, and the simulator's receipts are SHA-256 digests, not Ed25519 signatures. `Fraynix-Studio/src/main/java/components/` holds 33 game classes, not these 100 components.
+5. **Fixed since writing:** `sva_epistemic_judge` null-db crash (fraymus-logic-agent PR #9, `fd9ee6e`) and `sva_seal_stream` misses, now on sva-gate's sealer (PR #10, `40bfe4b`).
 
 ---
 
 ## Part 1: The Master 59-Tool MCP & NPM Catalog
 
-Across your repositories and published NPM registry packages, the ecosystem provides **59 specialized MCP tools** across 6 discrete servers:
+Across your repositories and published NPM registry packages, the ecosystem provides **59 specialized MCP tools** across 6 discrete servers (6 + 36 + 4 + 4 + 4 + 5). These are live capabilities, not ECS components:
 
 ### 1. `@eyeoverthink/sva-gate` (Published NPM Package `v2.2.4` / MCPRush Grade A, 100 Trust Score)
 1. **`sva_seal_text`**: Redacts PII (SSN, credit cards, bank accounts, emails, MRNs) and API secrets into deterministic typed placeholders; scans for prompt injections and hidden Unicode characters.
@@ -18,12 +27,12 @@ Across your repositories and published NPM registry packages, the ecosystem prov
 5. **`sva_judge_audit`**: Multi-model panel calibration using Wilson 95% CI score, author self-vote exclusions, and >=12-char quote checks (`SVA-JEV/1`).
 6. **`sva_crystallize_skill`**: Zero-LLM deterministic parameter extraction binder compiler induced from task examples.
 
-### 2. `sva-mcp.mjs` (FRAYMUS v10.1.0 TDQS 36-Tool Suite)
-7. **`sva_seal_stream`**: Split-token streaming PII & secret sealer with strict round-trip unseal verification.
+### 2. `sva-mcp.mjs` (FRAYMUS v10.1.1 TDQS 36-Tool Suite)
+7. **`sva_seal_stream`**: Split-token streaming PII & secret sealer with strict round-trip unseal verification. Now uses `@eyeoverthink/sva-gate`'s sealer (fixed in PR #10, `40bfe4b`).
 8. **`sva_scan_unicode_stego`**: Detects and strips zero-width, bidi, variation-selector & tag Unicode stego attacks.
 9. **`sva_voice_shield`**: Normalizes spoken PII, digit strings, credit cards, and SSNs from STT voice transcripts.
 10. **`sva_scan_l0_exploits`**: Pre-inference scanner for token smushing, null bytes, control sequences, and memory corruption payloads.
-11. **`sva_epistemic_judge`**: Multi-perspective epistemic calibration auditing hallucinated consensus.
+11. **`sva_epistemic_judge`**: Multi-perspective epistemic calibration auditing hallucinated consensus. Null-db crash fixed in PR #9 (`fd9ee6e`).
 12. **`sva_run_14_attacks`**: Runs the 14-vector adversarial red-team stress test suite against inputs and prompts.
 13. **`fraymus_health_summary`**: High-level health diagnostic of local agents, SQLite vault, and media pipelines.
 14. **`fraymus_list_agents`**: Enumerates registered local agents, active slots, and capability descriptors.
@@ -83,12 +92,12 @@ Across your repositories and published NPM registry packages, the ecosystem prov
 
 ---
 
-## Part 2: The 100 Entity-Components (ECS Master Index)
+## Part 2: The 100 Component Catalog Records (Design Index)
 
-Modeled after **Fraynix Studio's Entity-Component-System**, `@eyeoverthink/sva-gate`, and native **iOS Swift/Metal Actors**, every component is a pure data record with schema, lifecycle hooks, and deterministic tool bindings.
+Modeled after **Fraynix Studio's Entity-Component-System**, `@eyeoverthink/sva-gate`, and planned native **iOS Swift/Metal Actors**, each entry is a catalog data record (id, domain, traits, cost, latency) in `FRAYMUS_SIMULATOR_ENGINE.mjs`. Lifecycle hooks are not implemented yet, and "Bound to" names the MCP capability a record maps to, not a component class. Only 13 of these exist as implemented ECS/runtime components (C005, C017, C018, C031, C032, C033, C036, C041, C042, C043, C044, C049, C059).
 
 ### Domain 1: Cryptographic Integrity & Identity Components (C001–C010)
-- **C001: `Ed25519IdentityComponent`**: Holds public key, key derivation path, and v13 phone number (`fx-xxxx-xxxx-xxxx-xxxx`). Bound to Secure Enclave / `sva_mint_receipt`.
+- **C001: `Ed25519IdentityComponent`**: Holds public key, key derivation path, and v13 phone number (`fx-xxxx-xxxx-xxxx-xxxx`). Bound to `sva_mint_receipt` (software Ed25519). Not Secure Enclave-backed: Apple's Secure Enclave only holds P-256 keys.
 - **C002: `MerkleTreeComponent`**: Maintains RFC 6962 Merkle log events, leaf hashes, and inclusion proofs. Bound to `sva_verify_receipt`.
 - **C003: `ReceiptProofComponent`**: Stores active `SVA-ER/1` execution receipts, deliverable SHA-256 digests, and clock attestations.
 - **C004: `OpegGateComponent`**: Implements S0 (Uninitialized) to S4 (Committed) state machine verifying tool grounding before final output emission. Bound to `sva_check_opeg`.
@@ -96,7 +105,7 @@ Modeled after **Fraynix Studio's Entity-Component-System**, `@eyeoverthink/sva-g
 - **C006: `KeyDerivationComponent`**: Derives deterministic per-entity encryption salts and AES-256-GCM Additional Authenticated Data (`setAAD`).
 - **C007: `AttestationTicketComponent`**: Issues single-use, time-bounded cryptographic access tickets for SSE event buses and portal sessions.
 - **C008: `SignerQuorumComponent`**: Tracks multi-agent signature thresholds required for skill adoption and policy escalations.
-- **C009: `HardwareEnclaveLockComponent`**: Enforces that private key operations remain strictly on-chip (Apple Secure Enclave / TPM chip).
+- **C009: `HardwareEnclaveLockComponent`**: Enforces that private key operations remain strictly on-chip (Apple Secure Enclave, P-256 only / TPM chip). Planned; no enclave or TPM code exists yet.
 - **C010: `AuditTrailEmitterComponent`**: Streams structured audit logs to persistent append-only storage with tamper-evident markers.
 
 ### Domain 2: Security, Privacy & PII Shields (C011–C020)
@@ -183,8 +192,8 @@ Modeled after **Fraynix Studio's Entity-Component-System**, `@eyeoverthink/sva-g
 - **C079: `VulnerabilityPatternComponent`**: AST pattern matcher detecting buffer overflows, hardcoded keys, and format string bugs.
 - **C080: `DeduplicatedEvidenceBankComponent`**: Merkle-indexed storage of decompiled functions and hashes.
 
-### Domain 9: iOS Native, Edge & Device Hardware (C081–C090)
-- **C081: `SecureEnclaveCryptoComponent`**: Swift CryptoKit wrapper delegating Ed25519 signing strictly to Apple's Secure Enclave chip.
+### Domain 9: iOS Native, Edge & Device Hardware (C081–C090) (planned; no first-party Swift / iOS code exists yet)
+- **C081: `SecureEnclaveCryptoComponent`**: Swift CryptoKit `SecureEnclave.P256` wrapper delegating ECDSA P-256 (ES256) signing strictly to Apple's Secure Enclave chip. The Secure Enclave cannot hold Ed25519 keys.
 - **C082: `MetalShaderPipelineComponent`**: Compiled MSL (Metal Shading Language) compute pipelines for GPU tensor operations.
 - **C083: `CoreMlInferenceSlotComponent`**: Apple Neural Engine (ANE) quantized CoreML model execution runner.
 - **C084: `AppIntentsSiriBridgeComponent`**: Structured App Intents exposing agent skills to Siri, Shortcuts, and Action Button.
@@ -209,7 +218,9 @@ Modeled after **Fraynix Studio's Entity-Component-System**, `@eyeoverthink/sva-g
 
 ---
 
-## Part 3: The 100 Real-World Technical Problems
+## Part 3: The 98 Real-World Technical Problems
+
+IDs run P001–P100, but **P017 and P058 are unassigned**, so 98 problems are listed.
 
 ### Tier 1: Security, Cryptography & Privacy (P001–P025)
 1. **P001**: LLM agent leaking employee SSN/credit card data into third-party cloud completion APIs.
@@ -323,7 +334,7 @@ Modeled after **Fraynix Studio's Entity-Component-System**, `@eyeoverthink/sva-g
 
 ## Part 4: The Combinator Tournament (Grand Championship Entries)
 
-Here are the top 10 breakthrough hybrid tools synthesized by combining our components and MCP tools to solve clusters of the 100 technical problems.
+Here are the top 10 breakthrough hybrid tools synthesized by combining our components and MCP tools to solve clusters of the 98 technical problems.
 
 ### Champion Entry 1: `SVA-Phone-Node` (The Edge Agent Communicator)
 - **Primary Domain:** iOS Native / Cryptographic Mesh
@@ -332,7 +343,8 @@ Here are the top 10 breakthrough hybrid tools synthesized by combining our compo
 - **Tools Combined (4):**
   - `sva_mint_receipt` + `sva_verify_receipt` + `fraymus_ask_team_agent` + `fraymus_health_summary`
 - **Problems Solved:** **P004, P005, P013, P015, P054, P061**
-- **How it Works:** Runs natively on iPhone. The agent's private key is generated inside Apple's Secure Enclave and never leaves the hardware chip. It derives a v13 phone number (`fx-...`), signs hash-chained outbox messages with hardware biometric gating (`C090`), and relays them across Tailscale to the team hub. A tamper-evident outbox guarantees no message can be forged, replayed, or altered.
+- **Status:** Design target. No first-party Swift / iOS code exists yet.
+- **How it Works:** Runs natively on iPhone. The agent's device key is an ECDSA P-256 (ES256) key generated inside Apple's Secure Enclave (CryptoKit `SecureEnclave.P256`) and never leaves the hardware chip. The Secure Enclave cannot hold Ed25519 keys, so the Ed25519 identity in C001 cannot be Secure Enclave-backed: the v13 protocol would need to accept a P-256 device key (or keep Ed25519 in software). It derives a v13 phone number (`fx-...`), signs hash-chained outbox messages with hardware biometric gating (`C090`), and relays them across Tailscale to the team hub. A tamper-evident outbox guarantees no message can be forged, replayed, or altered.
 
 ### Champion Entry 2: `Zero-Token Crystal Extractor` (The Deterministic Form Engine)
 - **Primary Domain:** Zero-LLM Parameter Binder
@@ -421,7 +433,7 @@ Here are the top 10 breakthrough hybrid tools synthesized by combining our compo
 
 | Entry Name | Component Count | Tool Count | Core Strengths | Breakthrough Score |
 |---|---|---|---|---|
-| **1. `SVA-Phone-Node`** | 8 | 4 | iOS Secure Enclave, v13 Hash-Chaining, Offline Edge Identity | **9.9 / 10** |
+| **1. `SVA-Phone-Node`** | 8 | 4 | iOS Secure Enclave (P-256, planned), v13 Hash-Chaining, Offline Edge Identity | **9.9 / 10** |
 | **2. `Zero-Token Crystal Extractor`** | 6 | 4 | Zero-LLM $0 cost, <2ms Latency, OPEG S4 Gate | **9.8 / 10** |
 | **3. `REA-Entropy-Sentry`** | 7 | 4 | Sliding Byte Entropy, Webpack AST Inspection, Signed Proofs | **9.6 / 10** |
 | **4. `Voice-Shield-Relay`** | 7 | 3 | Real-Time Voice STT PII Stripping, Split-Secret Stream Guard | **9.7 / 10** |
@@ -436,9 +448,9 @@ Here are the top 10 breakthrough hybrid tools synthesized by combining our compo
 
 ## Part 6: How to Deploy & Build
 
-All components and tools are natively supported across your repositories:
+Where the tools and the 13 implemented components live today (the rest of the 100 catalog records are design targets):
 1. **Node.js Server & MCP:** `fraymus-logic-agent` and `@eyeoverthink/sva-gate`.
-2. **Java Entity-Component Engine:** `Fraynix-Studio/src/main/java/components/` and `fraynix-modules/factory-runtime`.
+2. **Java Entity-Component Engine:** `Fraynix-Studio/src/main/java/components/` (33 game classes such as Goomba AI and Pipe, not the 100 catalog components) and `fraynix-modules/factory-runtime`.
 3. **Agent Communications Hub:** `fraymus-comms-protocol` (`v13` phone number routing).
 4. **Pure Java Transformer:** `FraynixGPT.java` in `fraynix-gpt`.
-5. **iOS Native Target:** Swift package with CryptoKit Secure Enclave wrapper importing `@eyeoverthink/sva-gate` logic via Stdio/JSON-RPC or CoreML.
+5. **iOS Native Target (planned; no first-party Swift code exists yet):** Swift package with a CryptoKit Secure Enclave P-256 (ES256) wrapper importing `@eyeoverthink/sva-gate` logic via Stdio/JSON-RPC or CoreML.
